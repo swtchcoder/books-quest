@@ -1,0 +1,11 @@
+# Host build tools for WSL/Linux. Install in a virtual environment.
+buildozer==1.6.0
+Cython==0.29.37
+Jinja2
+packaging
+pkginfo
+tqdm
+
+# Qt's deployment tools inspect the host PySide6 installation.
+PySide6==6.12.1
+shiboken6==6.12.1

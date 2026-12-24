@@ -1,13 +1,13 @@
 from __future__ import annotations
 
 import logging
-import webbrowser
 
 from PySide6 import QtCore, QtGui, QtWidgets
 
 from app.src import api
 from app.ui.main_pages import base_page
 from app.utils import images_tools, utils_funcs
+from app.utils.urls import open_url
 
 
 class SettingsPage(base_page.BasePage):
@@ -619,9 +619,7 @@ class HelpSettings(SettingsSection):
             self.langs.tr("settings.general.help.actions.report_issues")
         )
         self.report_issues_pb.clicked.connect(
-            lambda: webbrowser.open_new_tab(
-                "https://github.com/SoloEnder/books-quest/issues"
-            )
+            lambda: open_url("https://github.com/SoloEnder/books-quest/issues")
         )
         self.about_bq_pb = QtWidgets.QPushButton(
             self.langs.tr("settings.general.help.actions.about_books_quest")

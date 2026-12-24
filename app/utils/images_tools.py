@@ -6,6 +6,8 @@ from pathlib import Path
 from PIL import Image
 from PySide6 import QtCore, QtGui, QtSvg, QtWidgets
 
+from app.utils import paths
+
 logger = logging.getLogger(__name__)
 
 
@@ -23,7 +25,7 @@ def clear_all_caches():
 def select_image(base_path: str | None = None):
     """Open a file selecter window for enable user to select an image"""
     if not base_path:
-        base_path = str(Path.home())
+        base_path = paths.BASE_PATH if paths.IS_ANDROID else str(Path.home())
     infos = QtWidgets.QFileDialog.getOpenFileName(
         None,
         "Select Image",

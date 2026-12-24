@@ -5,9 +5,18 @@ import sys
 
 from PySide6 import QtCore, QtGui, QtWidgets
 
+# QApplication must exist before QStandardPaths is used to choose the Android
+# private data directory. Keep the application imports after this initialization.
+qt_app = QtWidgets.QApplication(sys.argv)
+QtCore.QCoreApplication.setOrganizationName("SoloEnder")
+QtCore.QCoreApplication.setApplicationName("BooksQuest")
+
+from app.utils import paths
+
+paths.ensure_android_layout()
+
 from app import system
 from app.src import my_logging_stuff
-from app.utils import paths
 
 fmter = logging.Formatter(
     fmt="[{asctime}] - [{name}/{levelname}] : {message}", style="{"
@@ -24,7 +33,6 @@ logger.addHandler(mrfh)
 logger.addHandler(sh)
 logger.addFilter(my_logging_stuff.SensitiveInfoFilter())
 
-qt_app = QtWidgets.QApplication()
 instance_locker = QtCore.QLockFile(os.path.join(paths.BASE_PATH, "session.lock"))
 instance_locker.setStaleLockTime(0)
 lock_result = instance_locker.tryLock(0)
@@ -46,7 +54,7 @@ if not lock_result:
     logger.info("Exiting...")
     sys.exit()
 
-if paths.MODE == "frozen":
+if paths.MODE == "frozen" and not paths.IS_ANDROID:
     logger.info(
         "Application is an executable, launching updater in 'check-debris' mode..."
     )

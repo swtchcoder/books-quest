@@ -9,7 +9,7 @@ Please note that the project is still under development; therefore, many of the 
 
 ## Installation
 
-Unfortunately, Book Quest is currently only available for Windows or by building it from source.
+The desktop version of Book Quest is currently available for Windows or by building it from source. An experimental Android build is documented below.
 
 ### Windows
 
@@ -39,6 +39,12 @@ pip install -r requirements.txt
 ```bash
 python main.py
 ```
+
+## Android (WSL/Linux)
+
+Android packaging uses Qt for Python and Buildozer under WSL/Linux. See the
+[Android build guide](android/README.md) for the toolchain, wheels, and APK build
+command.
 
 ## NOTE
 

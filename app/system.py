@@ -3,7 +3,6 @@ import logging
 import os
 import pathlib
 import time
-import webbrowser
 
 from PySide6 import QtCore, QtWidgets
 
@@ -13,6 +12,7 @@ from app.src import (
 )
 from app.ui import ui
 from app.utils import paths, update_tools
+from app.utils.urls import open_url
 
 
 class AppSystem:
@@ -153,7 +153,11 @@ class AppSystem:
             self.show_indev_warn()
 
     def clean_updater_files(self):
-        if paths.MODE == "frozen" and self.installation_infos["boots_count"] > 5:
+        if (
+            paths.MODE == "frozen"
+            and not paths.IS_ANDROID
+            and self.installation_infos["boots_count"] > 5
+        ):
             to_remove_files = (
                 os.path.join(paths.BASE_PATH, "update_instructions.json"),
                 os.path.join(paths.BASE_PATH, "update_manifest.json"),
@@ -358,7 +362,7 @@ class AppSystem:
         release_infos = release_infos[0]
         if (
             release_infos["prerelease"]
-            and self.settings.get_setting_value("general.update.update_channel")
+            and self.settings.get_setting_value("general.update.updates_channel")
             == "stable"
         ):
             self.logger.info(
@@ -417,5 +421,5 @@ class AppSystem:
             self.logger.info(
                 f"Opening update page url ({release_infos['html_url']}) in web browser"
             )
-            webbrowser.open_new_tab(release_infos["html_url"])
+            open_url(release_infos["html_url"])
         self.qt_signals.emit_signal("edit_progress_msg", " ")
